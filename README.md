@@ -2,6 +2,8 @@
 
 API REST em **FastAPI**. Recebe o texto de um chamado e devolve a categoria sugerida pelo pipeline SVM embarcado em `app/ml/artifacts/chamados_pipeline.joblib`. O holdout usado na avaliação fica em `data/test_holdout.csv`.
 
+O notebook de treino está em `notebook/mvp_classificador_chamados.ipynb` e abre no Colab por este link: [Abrir no Colab](https://colab.research.google.com/github/LucasDias91/smart-ticket-api/blob/main/notebook/mvp_classificador_chamados.ipynb).
+
 Camadas (igual ao Weather Movies): rotas (`app/api/`) → serviços (`app/services/`) → schemas (`app/schemas/`). Configuração em `app/core/`.
 
 ## Início rápido com `start.bat` (Windows)
@@ -61,6 +63,16 @@ Exemplo:
 - Outros
 
 CORS está configurado para desenvolvimento (`allow_origins=["*"]`).
+
+## Testes
+
+Na pasta `smart-ticket-api`, com o ambiente virtual ativo:
+
+```bash
+pytest -v
+```
+
+Além dos testes da API, `tests/test_model_performance.py` recarrega o pipeline embarcado, avalia o holdout em `data/test_holdout.csv` e falha se acurácia, F1 weighted ou F1 macro ficarem abaixo dos limites. Trocar o `.joblib` por um modelo pior interrompe essa checagem.
 
 ## Estrutura
 
