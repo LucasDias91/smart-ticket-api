@@ -2,7 +2,7 @@
 
 API REST em **FastAPI**. Recebe o texto de um chamado e devolve a categoria sugerida pelo pipeline SVM embarcado em `app/ml/artifacts/chamados_pipeline.joblib`. O holdout usado na avaliação fica em `data/test_holdout.csv`.
 
-O notebook de treino está em `notebook/mvp_classificador_chamados.ipynb` e abre no Colab por este link: [Abrir no Colab](https://colab.research.google.com/github/LucasDias91/smart-ticket-api/blob/main/notebook/mvp_classificador_chamados.ipynb).
+O notebook de treino está em `notebook/smart-ticket-notebook.ipynb` e abre no Colab por este link: [Abrir no Colab](https://colab.research.google.com/github/LucasDias91/smart-ticket-api/blob/main/notebook/smart-ticket-notebook.ipynb).
 
 Camadas (igual ao Weather Movies): rotas (`app/api/`) → serviços (`app/services/`) → schemas (`app/schemas/`). Configuração em `app/core/`.
 
