@@ -25,7 +25,7 @@ app = FastAPI(
     title="Smart Ticket API",
     description=(
         "Classifica chamados a partir do texto. "
-        "O modelo de machine learning será carregado de forma embarcada no back-end."
+        "O pipeline SVM treinado é carregado de forma embarcada no back-end."
     ),
     version="0.1.0",
     openapi_tags=OPENAPI_TAGS,

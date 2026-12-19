@@ -1,6 +1,6 @@
 # Smart Ticket — Backend
 
-API REST em **FastAPI**. Recebe o texto de um chamado e devolve a categoria sugerida. O modelo de machine learning entra depois, embarcado em `app/ml/artifacts/chamados_pipeline.joblib`. Enquanto o arquivo não existir, a API usa um classificador provisório por palavras-chave, com o mesmo contrato HTTP.
+API REST em **FastAPI**. Recebe o texto de um chamado e devolve a categoria sugerida pelo pipeline SVM embarcado em `app/ml/artifacts/chamados_pipeline.joblib`. O holdout usado na avaliação fica em `data/test_holdout.csv`.
 
 Camadas (igual ao Weather Movies): rotas (`app/api/`) → serviços (`app/services/`) → schemas (`app/schemas/`). Configuração em `app/core/`.
 
@@ -42,7 +42,7 @@ docker run --rm -p 8000:8000 smart-ticket-api
 
 | Método | Rota | Uso |
 |--------|------|-----|
-| GET | `/api/health` | Status da API e se o modelo já está carregado |
+| GET | `/api/health` | Status da API e confirmação de que o modelo SVM está carregado |
 | GET | `/api/categories` | Filas de triagem |
 | POST | `/api/classify` | Classifica o texto do chamado |
 

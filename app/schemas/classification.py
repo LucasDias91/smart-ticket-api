@@ -20,7 +20,7 @@ class ClassifyResponse(BaseModel):
         le=1,
         description="Confiança da predição, quando o classificador informar.",
     )
-    fonte: str = Field(..., description="stub enquanto o modelo treinado não estiver no back-end; model depois da integração.")
+    fonte: str = Field(..., description="model quando o pipeline treinado está embarcado; stub só se o arquivo ainda não existir.")
     aviso: str
 
 

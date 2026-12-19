@@ -12,8 +12,7 @@ router = APIRouter(prefix="/classify", tags=["classify"])
     "",
     summary="Classificar chamado",
     description=(
-        "Recebe o texto do chamado e devolve a categoria sugerida. "
-        "Enquanto o modelo treinado não estiver no back-end, a API usa um classificador provisório."
+        "Recebe o texto do chamado e devolve a categoria sugerida pelo pipeline embarcado."
     ),
     response_model=ClassifyResponse,
 )

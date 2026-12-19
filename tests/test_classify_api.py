@@ -5,12 +5,13 @@ from app.main import app
 client = TestClient(app)
 
 
-def test_health_reports_stub_until_model_is_embedded() -> None:
+def test_health_reports_embedded_model() -> None:
     response = client.get("/api/health")
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["fonte"] in {"stub", "model"}
+    assert body["modelo_carregado"] is True
+    assert body["fonte"] == "model"
 
 
 def test_classify_returns_category_for_card_ticket() -> None:
@@ -21,6 +22,7 @@ def test_classify_returns_category_for_card_ticket() -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["categoria"] == "Cartão de crédito / Cartão pré-pago"
+    assert body["fonte"] == "model"
     assert body["aviso"]
 
 
