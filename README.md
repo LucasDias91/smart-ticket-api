@@ -74,6 +74,19 @@ pytest -v
 
 Além dos testes da API, `tests/test_model_performance.py` recarrega o pipeline embarcado, avalia o holdout em `data/test_holdout.csv` e falha se acurácia, F1 weighted ou F1 macro ficarem abaixo dos limites. Trocar o `.joblib` por um modelo pior interrompe essa checagem.
 
+## Software seguro
+
+A base pública já substitui trechos sensíveis por `xxxx`. A API segue a mesma disciplina no MVP.
+
+- **Minimização.** A predição usa só o texto enviado. Identificador e data de abertura não entram no modelo.
+- **Entrada.** `POST /api/classify` exige entre 10 e 8000 caracteres depois da limpeza de espaços. Payload curto ou longo demais volta `422`.
+- **Persistência.** A API não grava o texto do chamado em banco, arquivo ou cache.
+- **Log.** O processo não registra o corpo da requisição. Em produção, o log deve guardar categoria e status HTTP, sem o texto completo.
+- **Modelo.** O back-end carrega apenas `app/ml/artifacts/chamados_pipeline.joblib`, artefato deste treino. Não há carga de pickle enviado pelo cliente.
+- **Anonimização.** Em uso real, nome, CPF, telefone, e-mail e número de conta devem ser removidos ou mascarados antes de qualquer armazenamento ou reentrenamento.
+- **CORS.** `allow_origins=["*"]` vale só para desenvolvimento. Em produção, a origem deve ficar restrita ao front publicado.
+- **Decisão humana.** A resposta inclui aviso de que a categoria é sugestão de triagem e precisa de revisão do atendente.
+
 ## Estrutura
 
 ```
