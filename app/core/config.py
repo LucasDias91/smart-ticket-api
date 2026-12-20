@@ -9,7 +9,7 @@ load_dotenv(BASE_DIR / ".env")
 MODEL_PATH = Path(
     os.environ.get(
         "MODEL_PATH",
-        str(BASE_DIR / "app" / "ml" / "artifacts" / "chamados_pipeline.joblib"),
+        str(BASE_DIR / "app" / "ml" / "artifacts" / "smart_ticket_pipeline.joblib"),
     )
 )
 MIN_TEXT_LENGTH = int(os.environ.get("MIN_TEXT_LENGTH", "10"))

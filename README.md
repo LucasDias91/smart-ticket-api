@@ -1,6 +1,6 @@
 # Smart Ticket — Backend
 
-API REST em **FastAPI**. Recebe o texto de um chamado e devolve a categoria sugerida pelo pipeline SVM embarcado em `app/ml/artifacts/chamados_pipeline.joblib`. O holdout usado na avaliação fica em `data/test_holdout.csv`.
+API REST em **FastAPI**. Recebe o texto de um chamado e devolve a categoria sugerida pelo pipeline SVM embarcado em `app/ml/artifacts/smart_ticket_pipeline.joblib`. O holdout usado na avaliação fica em `data/test_holdout.csv`.
 
 O notebook de treino está em `notebook/smart-ticket-notebook.ipynb` e abre no Colab por este link: [Abrir no Colab](https://colab.research.google.com/github/LucasDias91/smart-ticket-api/blob/main/notebook/smart-ticket-notebook.ipynb).
 
@@ -82,7 +82,7 @@ A base pública já substitui trechos sensíveis por `xxxx`. A API segue a mesma
 - **Entrada.** `POST /api/classify` exige entre 10 e 8000 caracteres depois da limpeza de espaços. Payload curto ou longo demais volta `422`.
 - **Persistência.** A API não grava o texto do chamado em banco, arquivo ou cache.
 - **Log.** O processo não registra o corpo da requisição. Em produção, o log deve guardar categoria e status HTTP, sem o texto completo.
-- **Modelo.** O back-end carrega apenas `app/ml/artifacts/chamados_pipeline.joblib`, artefato deste treino. Não há carga de pickle enviado pelo cliente.
+- **Modelo.** O back-end carrega apenas `app/ml/artifacts/smart_ticket_pipeline.joblib`, artefato deste treino. Não há carga de pickle enviado pelo cliente.
 - **Anonimização.** Em uso real, nome, CPF, telefone, e-mail e número de conta devem ser removidos ou mascarados antes de qualquer armazenamento ou reentrenamento.
 - **CORS.** `allow_origins=["*"]` vale só para desenvolvimento. Em produção, a origem deve ficar restrita ao front publicado.
 - **Decisão humana.** A resposta inclui aviso de que a categoria é sugestão de triagem e precisa de revisão do atendente.
